@@ -13,8 +13,8 @@ export const getTasksSchema = {
     sortOrder: Joi.string().valid('asc', 'desc').default('asc'),
     priority: Joi.string().valid(...PRIORITYS),
     completed: Joi.boolean(),
-    minProgress: Joi.number().integer(),
-    maxProgress: Joi.number().integer(),
+    minProgress: Joi.number().integer().min(0).max(100),
+    maxProgress: Joi.number().integer().min(0).max(100),
     search: Joi.string(),
   }),
 };
